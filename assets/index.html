@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="College TechFest Website: events, registrations, schedule, announcements, sponsors, gallery, and organizer workflows." />
+  <title>College TechFest | Project Showcase</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Outfit:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f7f5ef;
+      --ink: #1d2b2a;
+      --muted: #435956;
+      --paper: #fffcf3;
+      --line: #dfd9c8;
+      --brand-a: #ff7b00;
+      --brand-b: #00a38a;
+      --brand-c: #1466ff;
+      --card-shadow: 0 16px 40px rgba(20, 32, 30, 0.1);
+      --radius: 18px;
+      --radius-sm: 12px;
+      --max: 1180px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: "Outfit", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 15% 10%, #fff8df 0, transparent 40%),
+                  radial-gradient(circle at 90% 15%, #daf7f0 0, transparent 30%),
+                  radial-gradient(circle at 80% 75%, #d8e6ff 0, transparent 32%),
+                  var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image: radial-gradient(rgba(0, 0, 0, 0.03) 0.5px, transparent 0.5px);
+      background-size: 4px 4px;
+      opacity: 0.25;
+      z-index: 0;
+    }
+
+    .container {
+      width: min(94%, var(--max));
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      backdrop-filter: blur(10px);
+      background: rgba(247, 245, 239, 0.86);
+      border-bottom: 1px solid rgba(67, 89, 86, 0.18);
+    }
+
+    .nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      min-height: 72px;
+      gap: 1rem;
+    }
+
+    .brand {
+      font-family: "Space Grotesk", sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-size: 0.95rem;
+    }
+
+    .brand span {
+      color: var(--brand-a);
+    }
+
+    .menu {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .menu a {
+      color: var(--ink);
+      text-decoration: none;
+      padding: 0.45rem 0.6rem;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 0.95rem;
+    }
+
+    .menu a:hover,
+    .menu a:focus-visible {
+      background: rgba(0, 163, 138, 0.12);
+      outline: none;
+    }
+
+    .hero {
+      padding: 4.8rem 0 3rem;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 1.5rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(2.2rem, 4vw, 4rem);
+      line-height: 1;
+      margin-bottom: 1rem;
+      max-width: 20ch;
+    }
+
+    .hero p {
+      color: var(--muted);
+      max-width: 62ch;
+      margin-bottom: 1.2rem;
+      font-size: 1.06rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      font-weight: 600;
+      border-radius: 999px;
+      padding: 0.72rem 1.15rem;
+      transition: transform 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .btn-primary {
+      background: linear-gradient(120deg, var(--brand-a), #ff9a3c);
+      color: #281500;
+    }
+
+    .btn-secondary {
+      border: 1px solid var(--ink);
+      color: var(--ink);
+    }
+
+    .hero-card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.2rem;
+      box-shadow: var(--card-shadow);
+      transform: rotate(0.8deg);
+    }
+
+    .hero-card h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-card ul {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+      color: var(--muted);
+    }
+
+    .hero-card li {
+      border-left: 4px solid var(--brand-b);
+      padding-left: 0.55rem;
+    }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 1rem;
+      margin-bottom: 2rem;
+    }
+
+    .stat {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .stat .num {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: 1.7rem;
+      color: var(--brand-c);
+      line-height: 1;
+      margin-bottom: 0.3rem;
+    }
+
+    section {
+      padding: 2.4rem 0;
+    }
+
+    .section-head {
+      margin-bottom: 1rem;
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: end;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-family: "Space Grotesk", sans-serif;
+      font-size: clamp(1.35rem, 2.5vw, 2rem);
+    }
+
+    .section-head p {
+      color: var(--muted);
+      max-width: 75ch;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .card {
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .card h3 {
+      font-family: "Space Grotesk", sans-serif;
+      margin-bottom: 0.5rem;
+      font-size: 1.04rem;
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.55rem;
+      margin-top: 0.7rem;
+    }
+
+    .chip {
+      border: 1px solid rgba(20, 43, 42, 0.2);
+      border-radius: 999px;
+      padding: 0.28rem 0.64rem;
+      font-size: 0.86rem;
+      color: var(--muted);
+      background: #fff;
+    }
+
+    .feature-columns {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .feature-columns ul,
+    .list {
+      list-style: none;
+      display: grid;
+      gap: 0.5rem;
+    }
+
+    .feature-columns li,
+    .list li {
+      padding-left: 1rem;
+      position: relative;
+    }
+
+    .feature-columns li::before,
+    .list li::before {
+      content: "";
+      width: 0.42rem;
+      height: 0.42rem;
+      border-radius: 50%;
+      background: var(--brand-b);
+      position: absolute;
+      left: 0;
+      top: 0.55rem;
+    }
+
+    .role-table,
+    .api-table,
+    .page-table,
+    .test-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      overflow: hidden;
+      box-shadow: var(--card-shadow);
+    }
+
+    .role-table th,
+    .role-table td,
+    .api-table th,
+    .api-table td,
+    .page-table th,
+    .page-table td,
+    .test-table th,
+    .test-table td {
+      text-align: left;
+      padding: 0.72rem;
+      border-bottom: 1px solid rgba(67, 89, 86, 0.22);
+      vertical-align: top;
+    }
+
+    .role-table th,
+    .api-table th,
+    .page-table th,
+    .test-table th {
+      font-family: "Space Grotesk", sans-serif;
+      background: #f3efe3;
+    }
+
+    .timeline {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    .week {
+      display: grid;
+      grid-template-columns: 110px 1fr;
+      gap: 0.9rem;
+      align-items: start;
+      background: var(--paper);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-sm);
+      padding: 0.95rem;
+      box-shadow: var(--card-shadow);
+    }
+
+    .week strong {
+      font-family: "Space Grotesk", sans-serif;
+      color: var(--brand-c);
+    }
+
+    .milestones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 0.8rem;
+    }
+
+    .milestone {
+      border-left: 4px solid var(--brand-a);
+      background: var(--paper);
+      padding: 0.55rem 0.7rem;
+      border-radius: 8px;
+      box-shadow: var(--card-shadow);
+    }
+
+    .status-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .checklist {
+      list-style: none;
+      display: grid;
+      gap: 0.45rem;
+    }
+
+    .checklist li {
+      padding: 0.55rem 0.65rem;
+      border-radius: 8px;
+      border: 1px solid rgba(29, 43, 42, 0.14);
+      background: #fff;
+    }
+
+    .checklist li.done {
+      border-color: rgba(0, 163, 138, 0.6);
+      background: rgba(0, 163, 138, 0.08);
+    }
+
+    .cta {
+      background: linear-gradient(125deg, #1d2b2a, #21383a 55%, #2f4d4a);
+      color: #e8f4f2;
+      border-radius: var(--radius);
+      padding: 1.6rem;
+      margin: 2.2rem 0 3rem;
+    }
+
+    .cta h2 {
+      font-family: "Space Grotesk", sans-serif;
+      margin-bottom: 0.5rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.6rem 0 2.4rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 980px) {
+      .hero,
+      .feature-columns,
+      .grid-3,
+      .status-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .hero-card {
+        transform: none;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .menu {
+        display: none;
+      }
+
+      .hero {
+        padding-top: 3.2rem;
+      }
+
+      .week {
+        grid-template-columns: 1fr;
+      }
+
+      .stats {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">College <span>TechFest</span></div>
+      <nav class="menu" aria-label="Main">
+        <a href="#about">About</a>
+        <a href="#features">Features</a>
+        <a href="#roles">Roles</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#api">API</a>
+        <a href="#roadmap">Roadmap</a>
+        <a href="#quality">Quality</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="about">
+      <div>
+        <h1>One digital hub for your entire college fest.</h1>
+        <p>
+          This index page showcases the complete College TechFest project plan: public-facing pages,
+          participant registrations, admin workflows, API design, database scope, testing strategy,
+          security checklist, and delivery roadmap.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#features">Explore Features</a>
+          <a class="btn btn-secondary" href="README.md">Open Full README</a>
+        </div>
+      </div>
+      <aside class="hero-card" aria-label="MVP Scope">
+        <h2>MVP Release Scope</h2>
+        <ul>
+          <li>Home, About, Events, Event Details, Registration, Schedule, Contact</li>
+          <li>Basic organizer workflow and event management</li>
+          <li>Responsive design for mobile, tablet, and desktop</li>
+          <li>Role-based access for admin operations</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="stats" aria-label="Project Snapshot">
+      <article class="stat">
+        <div class="num">12+</div>
+        <p>Planned pages and screens</p>
+      </article>
+      <article class="stat">
+        <div class="num">10</div>
+        <p>Delivery phases from initiation to closure</p>
+      </article>
+      <article class="stat">
+        <div class="num">13</div>
+        <p>Key API endpoints in baseline plan</p>
+      </article>
+      <article class="stat">
+        <div class="num">6</div>
+        <p>Core database tables with clear relationships</p>
+      </article>
+    </section>
+
+    <section id="objectives">
+      <div class="section-head">
+        <h2>Project Objectives</h2>
+        <p>Designed to be a single, easy-to-use information portal that helps visitors, participants, and organizers run the fest smoothly.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Information Access</h3>
+          <p>Publish event details, rules, dates, venues, schedules, sponsors, announcements, and contact info in one place.</p>
+        </article>
+        <article class="card">
+          <h3>Digital Participation</h3>
+          <p>Let students register online and receive confirmation, updates, and event instructions with less manual coordination.</p>
+        </article>
+        <article class="card">
+          <h3>Efficient Management</h3>
+          <p>Enable organizers to manage events, review registrations, update statuses, and communicate notices through admin tools.</p>
+        </article>
+      </div>
+      <div class="chip-row" aria-label="Objective Tags">
+        <span class="chip">Responsive</span>
+        <span class="chip">Collaborative Workflow</span>
+        <span class="chip">Version Control</span>
+        <span class="chip">Testing-Driven Delivery</span>
+        <span class="chip">Planned Deployment</span>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="section-head">
+        <h2>Features and Elements</h2>
+        <p>All major feature groups from the blueprint: public site, participant tools, and organizer/admin operations.</p>
+      </div>
+      <div class="feature-columns">
+        <article class="card">
+          <h3>Public Website</h3>
+          <ul>
+            <li>Home hero with fest theme, dates, and CTAs</li>
+            <li>About page and college/fest introduction</li>
+            <li>Event listing with search and category filters</li>
+            <li>Event detail pages: rules, team size, venue, deadlines</li>
+            <li>Schedule and venue information</li>
+            <li>Announcements and important notices</li>
+            <li>Sponsors and partner showcases</li>
+            <li>Image gallery and contact FAQs</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Participant Features</h3>
+          <ul>
+            <li>Registration form with participant details</li>
+            <li>Form validation and clear error messages</li>
+            <li>Registration confirmation and unique reference</li>
+            <li>Status tracking if participant accounts are enabled</li>
+            <li>Access to event instructions and updates</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Organizer/Admin Features</h3>
+          <ul>
+            <li>Secure login with role-based access</li>
+            <li>Dashboard with key summary counts</li>
+            <li>Create, edit, publish, and archive events</li>
+            <li>Search, review, and export registrations</li>
+            <li>Update registration statuses</li>
+            <li>Publish announcements and schedule updates</li>
+            <li>Manage sponsors and gallery content</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="roles">
+      <div class="section-head">
+        <h2>Users and Roles</h2>
+        <p>Role-based access ensures visitors can browse publicly while organizers and admins manage protected operations.</p>
+      </div>
+      <table class="role-table" aria-label="Users and Responsibilities">
+        <thead>
+          <tr>
+            <th>Role</th>
+            <th>Responsibilities</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Visitor</td>
+            <td>Browse events, schedule, announcements, sponsors, and gallery.</td>
+          </tr>
+          <tr>
+            <td>Participant</td>
+            <td>Submit registrations and receive event instructions and updates.</td>
+          </tr>
+          <tr>
+            <td>Event Coordinator</td>
+            <td>Manage assigned events and review participant registrations.</td>
+          </tr>
+          <tr>
+            <td>Administrator</td>
+            <td>Oversee events, announcements, sponsors, user roles, and operations.</td>
+          </tr>
+          <tr>
+            <td>Development Team</td>
+            <td>Plan, build, test, deploy, document, and maintain the platform.</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="modules">
+      <div class="section-head">
+        <h2>Project Scope and Modules</h2>
+        <p>Coverage spans complete SDLC activities from requirement analysis to deployment and maintenance.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Planning and Design</h3>
+          <ul class="list">
+            <li>Requirement analysis and scope approval</li>
+            <li>Task planning, estimation, and milestones</li>
+            <li>Sitemap, wireframes, and design system</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Build and Integrate</h3>
+          <ul class="list">
+            <li>Frontend pages and reusable components</li>
+            <li>Backend APIs and authentication</li>
+            <li>Database schema, relationships, and scripts</li>
+            <li>End-to-end integration workflows</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Test and Operate</h3>
+          <ul class="list">
+            <li>Functional, responsive, and accessibility testing</li>
+            <li>Deployment setup and release validation</li>
+            <li>Maintenance, fixes, and project closure</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="section-head">
+        <h2>Application Workflow</h2>
+        <p>High-level flow that mirrors the planned participant and organizer experience.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Participant Registration Flow</h3>
+          <ul class="list">
+            <li>Browse events and open details</li>
+            <li>Check registration availability</li>
+            <li>Submit form and pass server-side validation</li>
+            <li>Store registration and show confirmation</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Organizer Flow</h3>
+          <ul class="list">
+            <li>Sign in and verify role</li>
+            <li>Create or update event records</li>
+            <li>Publish drafts and monitor registrations</li>
+            <li>Update statuses and publish notices</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Data Rules</h3>
+          <ul class="list">
+            <li>No plain-text passwords</li>
+            <li>Unique participant registration per event</li>
+            <li>Check capacity and deadline before confirmation</li>
+            <li>Use foreign keys and controlled migrations</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="api">
+      <div class="section-head">
+        <h2>API Planning</h2>
+        <p>Representative REST endpoints for public and protected flows.</p>
+      </div>
+      <table class="api-table" aria-label="API Endpoints">
+        <thead>
+          <tr>
+            <th>Method</th>
+            <th>Endpoint</th>
+            <th>Purpose</th>
+            <th>Access</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>GET</td><td>/api/events</td><td>List published events</td><td>Public</td></tr>
+          <tr><td>GET</td><td>/api/events/:id</td><td>View event details</td><td>Public</td></tr>
+          <tr><td>POST</td><td>/api/registrations</td><td>Register for event</td><td>Public/Participant</td></tr>
+          <tr><td>GET</td><td>/api/announcements</td><td>List notices</td><td>Public</td></tr>
+          <tr><td>POST</td><td>/api/auth/login</td><td>Organizer login</td><td>Public</td></tr>
+          <tr><td>POST</td><td>/api/auth/logout</td><td>End session</td><td>Authenticated</td></tr>
+          <tr><td>GET</td><td>/api/admin/dashboard</td><td>Summary data</td><td>Admin</td></tr>
+          <tr><td>POST</td><td>/api/admin/events</td><td>Create event</td><td>Coordinator/Admin</td></tr>
+          <tr><td>PUT</td><td>/api/admin/events/:id</td><td>Update event</td><td>Coordinator/Admin</td></tr>
+          <tr><td>DELETE</td><td>/api/admin/events/:id</td><td>Archive/remove event</td><td>Admin</td></tr>
+          <tr><td>GET</td><td>/api/admin/registrations</td><td>View registrations</td><td>Coordinator/Admin</td></tr>
+          <tr><td>PATCH</td><td>/api/admin/registrations/:id</td><td>Update registration status</td><td>Coordinator/Admin</td></tr>
+          <tr><td>POST</td><td>/api/admin/announcements</td><td>Create announcement</td><td>Admin</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="pages">
+      <div class="section-head">
+        <h2>UI Pages and Screens</h2>
+        <p>Planned screen map for the public website and organizer area.</p>
+      </div>
+      <table class="page-table" aria-label="UI Pages">
+        <thead>
+          <tr>
+            <th>Page</th>
+            <th>Main Content</th>
+            <th>Main Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>Home</td><td>Branding, highlights, featured events</td><td>Explore and register</td></tr>
+          <tr><td>About</td><td>Fest intro and objectives</td><td>Navigate to events</td></tr>
+          <tr><td>Events</td><td>Cards, categories, search</td><td>Filter and select</td></tr>
+          <tr><td>Event Details</td><td>Rules, dates, venue, capacity</td><td>Register</td></tr>
+          <tr><td>Registration</td><td>Participant form and consent</td><td>Submit</td></tr>
+          <tr><td>Schedule</td><td>Timeline and venues</td><td>View plan</td></tr>
+          <tr><td>Sponsors</td><td>Logos and links</td><td>Visit sponsor sites</td></tr>
+          <tr><td>Gallery</td><td>Fest photographs</td><td>View images</td></tr>
+          <tr><td>Contact</td><td>Organizer details and FAQs</td><td>Reach organizers</td></tr>
+          <tr><td>Admin Login</td><td>Secure sign-in form</td><td>Sign in</td></tr>
+          <tr><td>Admin Dashboard</td><td>Counts and management links</td><td>Manage content</td></tr>
+          <tr><td>Event Management</td><td>Event list and editor</td><td>Add/update/publish</td></tr>
+          <tr><td>Registration Management</td><td>Participant list and status</td><td>Search/review/export</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="roadmap">
+      <div class="section-head">
+        <h2>6-Week Development Roadmap</h2>
+        <p>A sample schedule aligned with planning, build, integration, and launch milestones.</p>
+      </div>
+      <div class="timeline">
+        <article class="week"><strong>Week 1</strong><p>Requirements, scope finalization, WBS, and team task allocation.</p></article>
+        <article class="week"><strong>Week 2</strong><p>UI/UX designs, ER diagram, API contract, and setup.</p></article>
+        <article class="week"><strong>Week 3</strong><p>Public frontend pages and reusable components (MVP UI).</p></article>
+        <article class="week"><strong>Week 4</strong><p>Backend APIs, authentication, and database implementation.</p></article>
+        <article class="week"><strong>Week 5</strong><p>Integration, cross-browser testing, and bug fixes.</p></article>
+        <article class="week"><strong>Week 6</strong><p>Production deployment, documentation, and final handover.</p></article>
+      </div>
+      <div class="milestones" aria-label="Milestones">
+        <span class="milestone">M1: Requirements Approved</span>
+        <span class="milestone">M2: Design + DB Approved</span>
+        <span class="milestone">M3: Public Pages Completed</span>
+        <span class="milestone">M4: Registration + Admin Flows Live</span>
+        <span class="milestone">M5: QA and Critical Fixes</span>
+        <span class="milestone">M6: Deployment and Documentation</span>
+      </div>
+    </section>
+
+    <section id="quality">
+      <div class="section-head">
+        <h2>Testing, Security, and Project Status</h2>
+        <p>Release readiness depends on functional quality, secure implementation, and checklist completion.</p>
+      </div>
+      <div class="status-grid">
+        <article class="card">
+          <h3>Testing Plan Coverage</h3>
+          <table class="test-table" aria-label="Testing Plan">
+            <thead>
+              <tr><th>Area</th><th>Verification</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>Navigation</td><td>All menus and links route correctly</td></tr>
+              <tr><td>Registration</td><td>Valid/invalid/duplicate submission behavior</td></tr>
+              <tr><td>Capacity & Deadline</td><td>Blocking logic works reliably</td></tr>
+              <tr><td>Admin Access</td><td>Unauthorized users cannot access protected routes</td></tr>
+              <tr><td>Responsive UI</td><td>Mobile, tablet, and desktop layouts stay usable</td></tr>
+              <tr><td>Accessibility</td><td>Labels, focus, contrast, keyboard support checked</td></tr>
+            </tbody>
+          </table>
+        </article>
+
+        <article class="card">
+          <h3>Security and Delivery Checklist</h3>
+          <ul class="checklist">
+            <li>.env secrets excluded from Git</li>
+            <li>Password hashing and protected sessions</li>
+            <li>Server-side validation and sanitization</li>
+            <li>Parameterized SQL to prevent injection</li>
+            <li>Rate limiting on sensitive endpoints</li>
+            <li>Production HTTPS and CORS configuration</li>
+            <li>Backup and rollback readiness</li>
+            <li class="done">Repository and planning blueprint completed</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section id="future">
+      <div class="section-head">
+        <h2>Future Enhancements</h2>
+        <p>Planned after MVP stabilization and approval of expanded scope.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3>Participant Experience</h3>
+          <ul class="list">
+            <li>Email confirmations and reminders</li>
+            <li>QR-based participant check-in</li>
+            <li>Downloadable certificates</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Operations</h3>
+          <ul class="list">
+            <li>Team registration and team members</li>
+            <li>Waitlists for full events</li>
+            <li>Advanced analytics and CSV exports</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3>Platform Growth</h3>
+          <ul class="list">
+            <li>Archive of previous fest editions</li>
+            <li>Progressive Web App support</li>
+            <li>Multi-language interface and optional payments</li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="cta" id="setup">
+      <h2>Build Direction</h2>
+      <p>
+        Suggested implementation stack from your plan: React + Vite frontend, Express backend,
+        MySQL database, REST APIs, GitHub workflow, and deployment with separate frontend/backend hosting.
+      </p>
+      <p>
+        The current repository has the planning document and this homepage. As you add real frontend,
+        backend, and database files, this page can become your live landing page.
+      </p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>College TechFest Project Showcase | Built for planning, collaboration, and launch readiness.</p>
+    </div>
+  </footer>
+</body>
+</html>
